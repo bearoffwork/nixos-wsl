@@ -1,5 +1,5 @@
 # This is your home-manager configuration file
-# Use this to configure your home environment (it replaces ~/.config/nixpkgs/home.nix)
+# Use this to configure your home environment
 {
   config,
   pkgs,
@@ -36,6 +36,10 @@
       if pkgs.stdenv.isDarwin then "/Users/${config.home.username}" else "/home/${config.home.username}";
   };
 
+  # Creates a symlink at ~/.config/home-manager pointing to this repo
+  # This allows you to run `home-manager switch` without specifying the flake path
+  # IMPORTANT: Don't change this path unless you cloned to a different location
+  # See "Custom Clone Location" section in README if you need to change this
   xdg.configFile."home-manager" = {
     source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/src/p/nix-config";
   };

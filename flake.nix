@@ -40,9 +40,6 @@
     {
       packages = forAllSystems (system: import ./pkgs nixpkgs.legacyPackages.${system});
 
-      nixosModules = import ./modules/nixos;
-      darwinModules = import ./modules/darwin;
-
       nixosConfigurations = {
         "bench" = nixpkgs.lib.nixosSystem {
           specialArgs = { inherit inputs outputs; };
